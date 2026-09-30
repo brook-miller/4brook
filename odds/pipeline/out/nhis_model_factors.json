@@ -1,0 +1,1016 @@
+{
+  "factors": [
+    {
+      "id": "smoking",
+      "label": "Smoking",
+      "question": "Do you smoke, or have you smoked in the past?",
+      "reference": "never",
+      "levels": [
+        {
+          "id": "never",
+          "label": "Never smoked"
+        },
+        {
+          "id": "current",
+          "label": "Current smoker"
+        },
+        {
+          "id": "former_lt10",
+          "label": "Former smoker, quit <10 years ago"
+        },
+        {
+          "id": "former_10to19",
+          "label": "Former smoker, quit 10-19 years ago"
+        },
+        {
+          "id": "former_20plus",
+          "label": "Former smoker, quit 20+ years ago"
+        },
+        {
+          "id": "former_unknown",
+          "label": "Former smoker, quit date unknown"
+        }
+      ],
+      "ageBands": [
+        25,
+        65,
+        80
+      ],
+      "anchorAges": [
+        47.8,
+        71.2,
+        84.8
+      ],
+      "logHR": {
+        "female": {
+          "never": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current": [
+            0.8460688049267296,
+            1.0285520200096956,
+            0.6020896704444849
+          ],
+          "former_lt10": [
+            0.5342027416341439,
+            0.8191911603211944,
+            0.5404930870703533
+          ],
+          "former_10to19": [
+            0.09754866409274263,
+            0.4668079044776172,
+            0.3914348236459223
+          ],
+          "former_20plus": [
+            -0.10973834320208883,
+            0.16747924358126912,
+            0.14421352467418025
+          ],
+          "former_unknown": null
+        },
+        "male": {
+          "never": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current": [
+            0.8045979887104905,
+            0.9230530645034566,
+            0.5129259923945217
+          ],
+          "former_lt10": [
+            0.4120337300895786,
+            0.7102383736555512,
+            0.5464575022163581
+          ],
+          "former_10to19": [
+            0.11212155706630955,
+            0.44988319478448957,
+            0.3028726530499463
+          ],
+          "former_20plus": [
+            -0.13444610974894172,
+            0.12392184919862531,
+            0.14922319722771854
+          ],
+          "former_unknown": null
+        }
+      },
+      "se": {
+        "female": {
+          "never": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current": [
+            0.032376501996334885,
+            0.027757448084591043,
+            0.029872637867781576
+          ],
+          "former_lt10": [
+            0.05024388063336831,
+            0.03708246083221845,
+            0.03639033466705201
+          ],
+          "former_10to19": [
+            0.07230875749784872,
+            0.04268503193608843,
+            0.03386185033191115
+          ],
+          "former_20plus": [
+            0.08533384480678607,
+            0.03945535765488682,
+            0.024911836158836645
+          ],
+          "former_unknown": null
+        },
+        "male": {
+          "never": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "current": [
+            0.03055371012184189,
+            0.03109788535419129,
+            0.04004347437127616
+          ],
+          "former_lt10": [
+            0.04532036428871,
+            0.03725427578075188,
+            0.043520091902657196
+          ],
+          "former_10to19": [
+            0.057257431967775205,
+            0.038365552261756086,
+            0.03730278060433452
+          ],
+          "former_20plus": [
+            0.06264584560637733,
+            0.03363661149183227,
+            0.026505732347195932
+          ],
+          "former_unknown": null
+        }
+      },
+      "source": "NHIS 1997-2004 linked to NCHS Linked Mortality File (public-use, follow-up through 2019-12-31); mutually adjusted Poisson hazard model, unweighted.",
+      "notes": "'former_unknown' level is defined but has 0 people in the 1997-2004 fitting cohort (every former smoker had a valid years-since-quit value); its logHR is null."
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "question": "What is the highest level of school you have completed?",
+      "reference": "hs_ged",
+      "levels": [
+        {
+          "id": "less_than_hs",
+          "label": "Less than high school"
+        },
+        {
+          "id": "hs_ged",
+          "label": "High school diploma or GED"
+        },
+        {
+          "id": "some_college",
+          "label": "Some college or associate degree"
+        },
+        {
+          "id": "ba_plus",
+          "label": "Bachelor's degree or higher"
+        }
+      ],
+      "ageBands": [
+        25,
+        65,
+        80
+      ],
+      "anchorAges": [
+        47.8,
+        71.2,
+        84.8
+      ],
+      "logHR": {
+        "female": {
+          "less_than_hs": [
+            0.1285013642250625,
+            0.10566941180298768,
+            0.0053146723423547725
+          ],
+          "hs_ged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "some_college": [
+            -0.007344500847557445,
+            -0.016988609413316282,
+            0.03792413095231498
+          ],
+          "ba_plus": [
+            -0.3141811314488097,
+            -0.17938275716663624,
+            -0.09658426528088186
+          ]
+        },
+        "male": {
+          "less_than_hs": [
+            0.03443701599816296,
+            0.03881487264617028,
+            -0.007258939977034903
+          ],
+          "hs_ged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "some_college": [
+            0.01226311495782632,
+            -0.0034465622990113645,
+            0.034472295560783885
+          ],
+          "ba_plus": [
+            -0.35215972609277824,
+            -0.16942739819892072,
+            -0.04377399316479394
+          ]
+        }
+      },
+      "se": {
+        "female": {
+          "less_than_hs": [
+            0.03734302790703275,
+            0.0272933803044718,
+            0.020810060770471487
+          ],
+          "hs_ged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "some_college": [
+            0.035166358026727726,
+            0.02999317581036738,
+            0.023956522165077765
+          ],
+          "ba_plus": [
+            0.048125137696914067,
+            0.039690701735955486,
+            0.031107379735319542
+          ]
+        },
+        "male": {
+          "less_than_hs": [
+            0.03398040294808637,
+            0.02812805163739021,
+            0.028486333182205507
+          ],
+          "hs_ged": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "some_college": [
+            0.03166879461830323,
+            0.03022635350672738,
+            0.03216372725890819
+          ],
+          "ba_plus": [
+            0.04077186334790176,
+            0.033993770035176334,
+            0.03334079917602826
+          ]
+        }
+      },
+      "source": "NHIS 1997-2004 linked to NCHS Linked Mortality File (public-use, follow-up through 2019-12-31); mutually adjusted Poisson hazard model, unweighted."
+    },
+    {
+      "id": "income",
+      "label": "Household income",
+      "question": "What is your approximate household income?",
+      "reference": "lt2",
+      "levels": [
+        {
+          "id": "lt2",
+          "label": "Lower income",
+          "help": "Family income under about 2x the federal poverty line"
+        },
+        {
+          "id": "p2to5",
+          "label": "Middle income",
+          "help": "Family income 2x to 5x the federal poverty line"
+        },
+        {
+          "id": "ge5",
+          "label": "$150k+ household income",
+          "help": "Family income at or above 5x the federal poverty line -- about $156k/yr for a family of 4 in 2024 dollars, our proxy for roughly $150k+ household income"
+        },
+        {
+          "id": "missing",
+          "label": "Prefer not to say / unknown"
+        }
+      ],
+      "ageBands": [
+        25,
+        65,
+        80
+      ],
+      "anchorAges": [
+        47.8,
+        71.2,
+        84.8
+      ],
+      "logHR": {
+        "female": {
+          "lt2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p2to5": [
+            -0.4343571426118732,
+            -0.23055778066518792,
+            -0.033739922404882536
+          ],
+          "ge5": [
+            -0.6661404701800204,
+            -0.38151761473514517,
+            -0.1251110130377579
+          ],
+          "missing": [
+            -0.3371572828527758,
+            -0.2046037623900619,
+            -0.12811522140803014
+          ]
+        },
+        "male": {
+          "lt2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p2to5": [
+            -0.3702343266829525,
+            -0.1979785719950032,
+            0.01657014728178144
+          ],
+          "ge5": [
+            -0.5768395936802095,
+            -0.35199966961308504,
+            -0.07783145699033402
+          ],
+          "missing": [
+            -0.3123518079477373,
+            -0.2286314755938298,
+            -0.0859236139054497
+          ]
+        }
+      },
+      "se": {
+        "female": {
+          "lt2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p2to5": [
+            0.034897480491950364,
+            0.028637589254247968,
+            0.022687459247205492
+          ],
+          "ge5": [
+            0.04999577377875299,
+            0.04149302086987778,
+            0.03811883595460992
+          ],
+          "missing": [
+            0.039886802252734124,
+            0.02874425767921386,
+            0.021080836297457654
+          ]
+        },
+        "male": {
+          "lt2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "p2to5": [
+            0.03145180076229178,
+            0.028606645898744242,
+            0.029135038339460267
+          ],
+          "ge5": [
+            0.04082933435595088,
+            0.03651279824252339,
+            0.04034132093755591
+          ],
+          "missing": [
+            0.03788127372429081,
+            0.03117785079453358,
+            0.03049184775121244
+          ]
+        }
+      },
+      "source": "NHIS 1997-2004 linked to NCHS Linked Mortality File (public-use, follow-up through 2019-12-31); mutually adjusted Poisson hazard model, unweighted.",
+      "notes": "'missing' (undefinable/unknown ratio-to-poverty, ~19.7% of the cohort) kept as its own level rather than dropped; treat as a mixed population, not a clean stratum."
+    },
+    {
+      "id": "bmi",
+      "label": "Body mass index",
+      "question": "What is your approximate BMI?",
+      "reference": "normal",
+      "levels": [
+        {
+          "id": "underweight",
+          "label": "Underweight (BMI under 18.5)"
+        },
+        {
+          "id": "normal",
+          "label": "Normal weight (BMI 18.5-24.9)"
+        },
+        {
+          "id": "overweight",
+          "label": "Overweight (BMI 25-29.9)"
+        },
+        {
+          "id": "obese1",
+          "label": "Obese (BMI 30-34.9)"
+        },
+        {
+          "id": "obese2",
+          "label": "Obese (BMI 35+)"
+        },
+        {
+          "id": "missing",
+          "label": "Unknown"
+        }
+      ],
+      "ageBands": [
+        25,
+        65,
+        80
+      ],
+      "anchorAges": [
+        47.8,
+        71.2,
+        84.8
+      ],
+      "logHR": {
+        "female": {
+          "underweight": [
+            0.5513776959283997,
+            0.6418052705751685,
+            0.43581754475862683
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "overweight": [
+            0.06878695660716277,
+            -0.10923672111206575,
+            -0.06226488933578968
+          ],
+          "obese1": [
+            0.2510798705188008,
+            0.0794299636882136,
+            0.010014511799675671
+          ],
+          "obese2": [
+            0.6000493601626756,
+            0.39871107905858977,
+            0.24920742625489084
+          ],
+          "missing": [
+            0.20134926414380952,
+            0.09445001678462436,
+            -0.019865329941114653
+          ]
+        },
+        "male": {
+          "underweight": [
+            0.6230891577490116,
+            0.6851536407002944,
+            0.43933919607526256
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "overweight": [
+            -0.1690296663928895,
+            -0.14265045345984345,
+            -0.038781644883962664
+          ],
+          "obese1": [
+            0.04655495400777668,
+            0.03363631787276465,
+            0.044384825046843185
+          ],
+          "obese2": [
+            0.40436047273821507,
+            0.3338056260912468,
+            0.30906376845245853
+          ],
+          "missing": [
+            0.024227547614307596,
+            0.10050075576804242,
+            -0.003910284851567795
+          ]
+        }
+      },
+      "se": {
+        "female": {
+          "underweight": [
+            0.07789222925442328,
+            0.05938081059001344,
+            0.049270122527732156
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "overweight": [
+            0.036554679718539825,
+            0.028012267021814523,
+            0.01998587493816998
+          ],
+          "obese1": [
+            0.04172756474377781,
+            0.032763865215298844,
+            0.02632020076852409
+          ],
+          "obese2": [
+            0.04187137721341943,
+            0.035769552559257636,
+            0.03610945332317495
+          ],
+          "missing": [
+            0.06878575433922411,
+            0.05460011972467628,
+            0.0480347282877463
+          ]
+        },
+        "male": {
+          "underweight": [
+            0.11157137955138927,
+            0.08734954549176253,
+            0.10980641587829365
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "overweight": [
+            0.029975196118729373,
+            0.025931605196828644,
+            0.024231205199170137
+          ],
+          "obese1": [
+            0.03674916182415849,
+            0.03187427250102661,
+            0.03480283578370591
+          ],
+          "obese2": [
+            0.04419693535609149,
+            0.04265593349280005,
+            0.0587587044494331
+          ],
+          "missing": [
+            0.10444785820078631,
+            0.09464989033174567,
+            0.10769802093379066
+          ]
+        }
+      },
+      "source": "NHIS 1997-2004 linked to NCHS Linked Mortality File (public-use, follow-up through 2019-12-31); mutually adjusted Poisson hazard model, unweighted.",
+      "notes": "Fit in the same mutually-adjusted model as the other three factors (extraction was clean across all 8 years); 'missing' kept as its own level so BMI's inclusion doesn't shrink the sample for the other factors."
+    },
+    {
+      "id": "exercise",
+      "label": "Exercise",
+      "question": "How much moderate or vigorous exercise do you get in a typical week?",
+      "reference": "inactive",
+      "levels": [
+        {
+          "id": "inactive",
+          "label": "No leisure-time exercise"
+        },
+        {
+          "id": "some",
+          "label": "Some exercise, under 150 min/week (moderate-equivalent)"
+        },
+        {
+          "id": "aerobic",
+          "label": "150+ min/week, no regular strength training"
+        },
+        {
+          "id": "aerobic_strength",
+          "label": "150+ min/week plus strength training 2+ times/week"
+        },
+        {
+          "id": "missing",
+          "label": "Unknown"
+        }
+      ],
+      "ageBands": [
+        25,
+        65,
+        80
+      ],
+      "anchorAges": [
+        47.8,
+        71.2,
+        84.8
+      ],
+      "logHR": {
+        "female": {
+          "inactive": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "some": [
+            -0.20349969186524156,
+            -0.2425217439746457,
+            -0.14956462558792752
+          ],
+          "aerobic": [
+            -0.2911130368924261,
+            -0.42971326301956747,
+            -0.22471028234794704
+          ],
+          "aerobic_strength": [
+            -0.3818981039483923,
+            -0.49878978707451305,
+            -0.2877686270913628
+          ],
+          "missing": [
+            -0.28243970659142603,
+            -0.17079675912859604,
+            -0.06930294114815239
+          ]
+        },
+        "male": {
+          "inactive": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "some": [
+            -0.12887853544559905,
+            -0.12953258825630692,
+            -0.06449827405483785
+          ],
+          "aerobic": [
+            -0.19960302800133628,
+            -0.28157946776842,
+            -0.17369643800154744
+          ],
+          "aerobic_strength": [
+            -0.36384676960381784,
+            -0.42307439658308527,
+            -0.17062452026704977
+          ],
+          "missing": [
+            -0.1412035365443299,
+            -0.18462023245172654,
+            -0.1339053288550481
+          ]
+        }
+      },
+      "se": {
+        "female": {
+          "inactive": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "some": [
+            0.04036465352791353,
+            0.03173121225619714,
+            0.024409661086939462
+          ],
+          "aerobic": [
+            0.03902264953852432,
+            0.032459176559700355,
+            0.02491519491925873
+          ],
+          "aerobic_strength": [
+            0.05886878483367892,
+            0.05749183227354239,
+            0.046038379793386465
+          ],
+          "missing": [
+            0.048400080069864335,
+            0.03605144238104527,
+            0.027433008170819565
+          ]
+        },
+        "male": {
+          "inactive": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "some": [
+            0.03997920063313642,
+            0.0337690414515379,
+            0.03338316315117279
+          ],
+          "aerobic": [
+            0.03342093586834741,
+            0.029068397619787332,
+            0.028691504482481003
+          ],
+          "aerobic_strength": [
+            0.04568734737743301,
+            0.046625641668037315,
+            0.04381405889958218
+          ],
+          "missing": [
+            0.040449041936958835,
+            0.035140834238227524,
+            0.035655152692899615
+          ]
+        }
+      },
+      "source": "NHIS 1997-2004 linked to NCHS Linked Mortality File (public-use, follow-up through 2019-12-31); mutually adjusted Poisson hazard model, unweighted.",
+      "notes": "Weekly moderate-equivalent minutes = moderate freq/wk * minutes + 2 * vigorous freq/wk * minutes; 'aerobic'/'aerobic_strength' split at 150 min/week and 2+/week strength-training sessions, matching HHS physical activity guidelines. 'missing' (~10% of the cohort) covers refused/not-ascertained frequency or session length, or 'unable to do this activity' answers that left a needed component unresolvable; kept as its own level rather than dropped."
+    },
+    {
+      "id": "alcohol",
+      "label": "Alcohol",
+      "question": "How would you describe your alcohol use?",
+      "reference": "never",
+      "levels": [
+        {
+          "id": "never",
+          "label": "Never drank (lifetime abstainer)"
+        },
+        {
+          "id": "former",
+          "label": "Former drinker"
+        },
+        {
+          "id": "light",
+          "label": "Light drinker (up to 3 drinks/week)"
+        },
+        {
+          "id": "moderate",
+          "label": "Moderate drinker"
+        },
+        {
+          "id": "heavy",
+          "label": "Heavy drinker"
+        },
+        {
+          "id": "missing",
+          "label": "Unknown"
+        }
+      ],
+      "ageBands": [
+        25,
+        65,
+        80
+      ],
+      "anchorAges": [
+        47.8,
+        71.2,
+        84.8
+      ],
+      "logHR": {
+        "female": {
+          "never": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "former": [
+            0.15690927343887798,
+            0.12490539422334852,
+            0.07970694109605167
+          ],
+          "light": [
+            -0.2107266789775153,
+            -0.2423915742503558,
+            -0.13806368478110648
+          ],
+          "moderate": [
+            -0.1564831404709929,
+            -0.20844640219734029,
+            -0.12729927441376285
+          ],
+          "heavy": [
+            0.21525702157731016,
+            -0.007523584570919957,
+            -0.0013631712710990465
+          ],
+          "missing": [
+            -0.15074811172769412,
+            -0.1348356188712808,
+            -0.09747680141863069
+          ]
+        },
+        "male": {
+          "never": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "former": [
+            0.19226527084227082,
+            0.18723260804724837,
+            0.09972099407279993
+          ],
+          "light": [
+            -0.1591826903149202,
+            -0.11625531349883776,
+            -0.09728632644467153
+          ],
+          "moderate": [
+            -0.094609589113912,
+            -0.14080839798335568,
+            -0.07865662763663896
+          ],
+          "heavy": [
+            0.2477068633725123,
+            0.18367797395137236,
+            0.12972115590586514
+          ],
+          "missing": [
+            0.058507994213325726,
+            -0.012538494873623535,
+            -0.014456659763517109
+          ]
+        }
+      },
+      "se": {
+        "female": {
+          "never": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "former": [
+            0.041750502572444594,
+            0.029112160963247206,
+            0.022607409880778365
+          ],
+          "light": [
+            0.037945920967761976,
+            0.030381923094213024,
+            0.02315227610500167
+          ],
+          "moderate": [
+            0.06778651044749612,
+            0.05714721718375835,
+            0.043938877978212706
+          ],
+          "heavy": [
+            0.06683671581176968,
+            0.062389871058132186,
+            0.05999055865858032
+          ],
+          "missing": [
+            0.060108495768234,
+            0.048937847489202,
+            0.039448414161278644
+          ]
+        },
+        "male": {
+          "never": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "former": [
+            0.04737499876993264,
+            0.03606326178840587,
+            0.03328045398394743
+          ],
+          "light": [
+            0.04418372911394656,
+            0.0368280568109276,
+            0.03435529999633832
+          ],
+          "moderate": [
+            0.04822025339762477,
+            0.041770902806937016,
+            0.03904919470920332
+          ],
+          "heavy": [
+            0.0557986685162197,
+            0.05200881493917601,
+            0.06735119924471385
+          ],
+          "missing": [
+            0.052962852227254276,
+            0.04610635023407324,
+            0.04586923445533439
+          ]
+        }
+      },
+      "source": "NHIS 1997-2004 linked to NCHS Linked Mortality File (public-use, follow-up through 2019-12-31); mutually adjusted Poisson hazard model, unweighted.",
+      "notes": "ALCSTAT1(1997-2003)/ALCSTAT(2004) gives never/former/current/unknown; current drinkers are split into light/moderate/heavy by weekly drinks (drinking days/week from ALC12MWK, falling back to ALC12MMO or ALC12MYR when the weekly field isn't populated, times ALCAMT average drinks/drinking-day), computed from raw quantity-frequency rather than NHIS's own finer alcohol recode (ALC7STAT), which only exists for survey years 2001-2003. Thresholds: light <=3/wk both sexes; moderate up to 14/wk men or 7/wk women; heavy above that. 'missing' (~10% of the cohort) covers unresolvable current-drinker volume or unknown drinking status; kept as its own level."
+    }
+  ],
+  "fit": {
+    "female": {
+      "n_cells": 1279553,
+      "deaths": 28156,
+      "person_years": 2014587.930821918,
+      "n_people": 118324,
+      "loglik": -123340.62165430657,
+      "deviance": 191604.70326287037,
+      "df_resid": 1279465.0,
+      "deaths_people": 28156
+    },
+    "male": {
+      "n_cells": 1108938,
+      "deaths": 24312,
+      "person_years": 1524272.8688356164,
+      "n_people": 91578,
+      "loglik": -115550.04551833519,
+      "deviance": 182773.9358603066,
+      "df_resid": 1108850.0,
+      "deaths_people": 24312
+    }
+  },
+  "sanity_checks": {
+    "female": {
+      "current_vs_never_smoking_HR_25_79": 2.4201484743007784,
+      "current_vs_never_smoking_HR_by_band": {
+        "band0_25+": 2.330467298877324,
+        "band1_65+": 2.7970128824239415,
+        "band2_80+": 1.8259304093102584
+      },
+      "ba_plus_vs_hs_HR_by_band": {
+        "band0_25+": 0.7303867201724017,
+        "band1_65+": 0.8357859351101927,
+        "band2_80+": 0.9079333871143191
+      },
+      "income_ge5_vs_lt2_HR_by_band": {
+        "band0_25+": 0.5136873484074497,
+        "band1_65+": 0.6828243581819412,
+        "band2_80+": 0.8823989393603258
+      },
+      "aerobic_strength_vs_inactive_HR_by_band": {
+        "band0_25+": 0.6825646002997805,
+        "band1_65+": 0.6072651353030045,
+        "band2_80+": 0.7499350868296222
+      },
+      "heavy_vs_never_alcohol_HR_by_band": {
+        "band0_25+": 1.2401806091826706,
+        "band1_65+": 0.9925046467468752,
+        "band2_80+": 0.9986377574248196
+      },
+      "moderate_vs_never_alcohol_HR_by_band": {
+        "band0_25+": 0.855145934939071,
+        "band1_65+": 0.8118445466202618,
+        "band2_80+": 0.8804701309812075
+      }
+    },
+    "male": {
+      "current_vs_never_smoking_HR_25_79": 2.2866870298197273,
+      "current_vs_never_smoking_HR_by_band": {
+        "band0_25+": 2.235797502291739,
+        "band1_65+": 2.516963122067811,
+        "band2_80+": 1.6701709599130719
+      },
+      "ba_plus_vs_hs_HR_by_band": {
+        "band0_25+": 0.703167798761042,
+        "band1_65+": 0.8441480389236585,
+        "band2_80+": 0.9571702600504228
+      },
+      "income_ge5_vs_lt2_HR_by_band": {
+        "band0_25+": 0.5616706720290562,
+        "band1_65+": 0.7032803543309292,
+        "band2_80+": 0.9251203359701758
+      },
+      "aerobic_strength_vs_inactive_HR_by_band": {
+        "band0_25+": 0.6949976813542691,
+        "band1_65+": 0.6550298993126872,
+        "band2_80+": 0.8431380953110009
+      },
+      "heavy_vs_never_alcohol_HR_by_band": {
+        "band0_25+": 1.2810843444031959,
+        "band1_65+": 1.2016288050086992,
+        "band2_80+": 1.1385108720258312
+      },
+      "moderate_vs_never_alcohol_HR_by_band": {
+        "band0_25+": 0.9097280328739928,
+        "band1_65+": 0.8686557319439415,
+        "band2_80+": 0.9243572686982886
+      }
+    }
+  }
+}

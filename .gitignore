@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# odds data pipeline (large raw downloads and intermediates)
+odds/pipeline/raw/
+odds/pipeline/work/
+__pycache__/
