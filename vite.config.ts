@@ -1,10 +1,105 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
+import fs from 'node:fs'
+import path from 'node:path'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+// Dev-only helper for static pages in public/ (e.g. /ai-capex/). Serves
+// /dir/ as /dir/index.html like GitHub Pages does, and accepts POST /__save
+// from public/edit.js so copy edited in the browser is written back to disk.
+// Homepage copy lives in the React components, so POST /__save-src swaps the
+// old text for the new text in src/App.tsx and src/components/*.tsx. The old
+// text has to match exactly one place (line wraps in JSX are tolerated).
+const srcFiles = () => {
+  const dir = fileURLToPath(new URL('./src/components', import.meta.url))
+  return [
+    fileURLToPath(new URL('./src/App.tsx', import.meta.url)),
+    ...fs.readdirSync(dir).filter((f) => f.endsWith('.tsx')).map((f) => path.join(dir, f)),
+  ]
+}
+
+function replaceInSource(from: string, to: string): { from: string; ok: boolean; error?: string } {
+  const words = from.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  if (!words[0]) return { from, ok: false, error: 'empty text' }
+  const re = new RegExp(words.join('\\s+'), 'g')
+  const hits: { file: string; src: string; index: number; len: number }[] = []
+  for (const file of srcFiles()) {
+    const src = fs.readFileSync(file, 'utf8')
+    for (const m of src.matchAll(re)) hits.push({ file, src, index: m.index, len: m[0].length })
+  }
+  if (hits.length !== 1) return { from, ok: false, error: hits.length ? 'text appears in more than one place' : 'text not found in source (it may be generated)' }
+  const { file, src, index, len } = hits[0]
+  const before = src[index - 1]
+  const after = src[index + len]
+  let out = to.trim()
+  if (["'", '"', '`'].includes(before) && before === after) {
+    // Inside a string literal: escape backslashes and the quote character.
+    out = out.replace(/\\/g, '\\\\').split(before).join('\\' + before)
+  } else if (/[{}<>]/.test(out)) {
+    return { from, ok: false, error: 'JSX text cannot contain { } < >' }
+  }
+  fs.writeFileSync(file, src.slice(0, index) + out + src.slice(index + len))
+  return { from, ok: true }
+}
+
+function localEdit(): Plugin {
+  const pub = fileURLToPath(new URL('./public', import.meta.url))
+  return {
+    name: 'local-edit',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = (req.url ?? '').split('?')[0]
+        if (req.method === 'POST' && url === '/__save') {
+          let body = ''
+          req.on('data', (c) => (body += c))
+          req.on('end', () => {
+            try {
+              const { page, html } = JSON.parse(body) as { page: string; html: string }
+              let rel = decodeURIComponent(page).replace(/^\/+/, '')
+              if (rel === '' || rel.endsWith('/')) rel += 'index.html'
+              const file = path.resolve(pub, rel)
+              if (!file.startsWith(pub + path.sep) || !file.endsWith('.html') || !fs.existsSync(file)) {
+                res.statusCode = 400
+                res.end('Not an existing HTML file under public/')
+                return
+              }
+              fs.writeFileSync(file, html)
+              res.end('ok')
+            } catch (e) {
+              res.statusCode = 500
+              res.end(String(e))
+            }
+          })
+          return
+        }
+        if (req.method === 'POST' && url === '/__save-src') {
+          let body = ''
+          req.on('data', (c) => (body += c))
+          req.on('end', () => {
+            try {
+              const { changes } = JSON.parse(body) as { changes: { from: string; to: string }[] }
+              res.setHeader('Content-Type', 'application/json')
+              res.end(JSON.stringify(changes.map((c) => replaceInSource(c.from, c.to))))
+            } catch (e) {
+              res.statusCode = 500
+              res.end(String(e))
+            }
+          })
+          return
+        }
+        if (req.method === 'GET' && url !== '/' && url.endsWith('/') && fs.existsSync(path.join(pub, url, 'index.html'))) {
+          req.url = url + 'index.html'
+        }
+        next()
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), localEdit()],
   base: '/',
   build: {
     // Vite 8 bundles with Rolldown; `rolldownOptions` is the current option

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KCTT4PYYB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-4KCTT4PYYB');
+    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Token demand can grow fast. Token revenue can't grow fast enough to pay for the AI capex being built right now. The math, with live charts. By Brook Miller.">
+<title>The Token Math</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--bg:#fcfcfb;--card:#f3f2ee;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--rule:#c3c2b7;--accent:#0f6e56;--accent-bg:#e1f5ee;--neg:#a32d2d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a19;--card:#242422;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--rule:#383835;--accent:#5dcaa5;--accent-bg:#04342c;--neg:#f09595}}
+:root[data-theme="dark"]{--bg:#1a1a19;--card:#242422;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--rule:#383835;--accent:#5dcaa5;--accent-bg:#04342c;--neg:#f09595}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-feature-settings:"tnum" 1}
+main{max-width:780px;margin:0 auto;padding:48px 16px 80px}
+a{color:var(--accent)}
+.kicker{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font-size:40px;line-height:1.15;margin:0 0 16px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.25;margin:56px 0 12px;font-weight:650}
+h2 .n{color:var(--accent);margin-right:8px}
+.dek{font-size:20px;color:var(--ink2);margin:0 0 24px}
+.by{font-size:14px;color:var(--muted);margin:0 0 32px}
+p{margin:0 0 16px}
+strong{font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0}
+.kpi{background:var(--card);border-radius:10px;padding:14px 16px}
+.kpi span{display:block;font-size:13px;color:var(--ink2);line-height:1.35}
+.kpi b{display:block;font-size:28px;font-weight:600;margin-top:4px}
+figure{margin:28px 0 32px}
+figcaption{font-size:14px;color:var(--ink2);margin:0 0 8px}
+figcaption b{color:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:0 0 8px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:0;border-top:2px solid}
+.sq{width:10px;height:10px;border-radius:2px;display:inline-block}
+.box{position:relative;width:100%}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 24px;margin:8px 0 16px;font-size:14px;color:var(--ink2)}
+.ctl label{display:flex;align-items:center;gap:10px}
+.ctl input[type=range]{flex:1;accent-color:var(--accent)}
+.ctl output{min-width:48px;text-align:right;font-weight:600;color:var(--ink)}
+.seg{display:flex;gap:4px;margin-left:auto}
+.seg button{font:inherit;font-size:13px;padding:4px 10px;border-radius:6px;border:1px solid var(--rule);background:transparent;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 16px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+.heat td{text-align:center;font-weight:600;border:2px solid var(--bg);border-radius:6px}
+.heat th{text-align:center}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:24px 0;font-size:19px}
+.quote{margin:48px 0;background:var(--card);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+.quote img{display:block;width:100%;height:auto}
+.quote .qtext{padding:16px 22px}
+.quote blockquote{margin:0 0 8px;font-size:21px;line-height:1.35;font-weight:600}
+.quote blockquote p{margin:0}
+.quote figcaption{margin:0;font-size:14px;color:var(--ink2)}
+@media (max-width:600px){.quote{grid-template-columns:1fr}.quote .qtext{padding:16px 20px 20px}}
+.sources{font-size:14px;color:var(--ink2)}
+.sources li{margin-bottom:4px}
+hr{border:0;border-top:1px solid var(--grid);margin:48px 0}
+@media (max-width:560px){h1{font-size:31px}h2{font-size:22px}.dek{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">AI economics · October 2026</p>
+<h1>It's a bubble</h1>
+<p class="dek">Demand for tokens can grow 3x or 10x a year. The money spent on tokens can't. The capex being built right now only pays off if it does.</p>
+<p class="by">Brook Miller · <a href="/">4brook.com</a></p>
+
+<p>OpenAI and Anthropic are now at roughly <strong>$124B</strong> in combined annualized revenue (Anthropic around $74B, OpenAI around $50B). That's up from about $15B in mid-2025. It's the fastest revenue ramp I've ever seen, and I don't doubt the demand is real.</p>
+<p>But three things have to be true at the same time for the current buildout to make sense, and I don't think they can be. So here's the argument in three parts, with the numbers.</p>
+
+<div class="kpis">
+<div class="kpi"><span>OpenAI + Anthropic run rate, Sep 2026</span><b>~$124B</b></div>
+<div class="kpi"><span>Share of S&amp;P 500 total expenses</span><b>0.74%</b></div>
+<div class="kpi"><span>2026 capex, six biggest providers</span><b>~$843B</b></div>
+</div>
+
+<h2><span class="n">1.</span>Token demand can explode. Token revenue grows a lot slower.</h2>
+<p>Google said at I/O in May that it processes <strong>3.2 quadrillion tokens a month</strong>, up from 480 trillion a year earlier and 9.7 trillion the year before that. That's about 7x in the last year. OpenRouter went from about 5 trillion to 25 trillion tokens a week in six months. Demand is not the problem.</p>
+<p>The problem is that <strong>revenue is tokens times price</strong>, and price per token keeps falling. Epoch AI and others put the cost of hitting a fixed level of capability falling <strong>5x to 10x a year</strong>. Frontier tokens fall slower because people keep buying the newest model, but the direction is the same. Every efficiency gain the labs make gets competed away in price, right?</p>
+<p>So pick a demand growth rate and a price decline and you get revenue growth:</p>
+<figure>
+<figcaption><b>Revenue growth per year = token demand growth ÷ price decline</b></figcaption>
+<div style="overflow-x:auto"><table class="heat" id="heat"></table></div>
+<p class="note">Shaded green where revenue grows at least 1.5x a year. Bold border marks what the capex in argument 3 needs (about 2.3x a year on a 5-year life).</p>
+</figure>
+<p>Even 10x demand growth only gives you 2x revenue growth if prices fall 5x. You need demand to outrun price by more than 2x every year, for years, to get the revenue curve the capex assumes.</p>
+
+<h2><span class="n">2.</span>Token revenue hits hard ceilings even 1.5x a year reaches total global software spend in 5 years and 25% of knowledge worker wages in 10 years.</h2>
+<p>Whatever companies pay for tokens has to come from somewhere: software they stop buying, ad budgets, IT budgets, or people. Every one of those pools is finite, and the big one, knowledge-work wages is people's jobs.</p>
+<figure>
+<figcaption><b>Combined OpenAI + Anthropic revenue vs. the spending pools it has to come out of</b> · log scale</figcaption>
+<div class="lg">
+<span><i class="sw" style="border-color:#0f6e56"></i>Actual (Jun 25 to Sep 26)</span>
+<span><i class="sw" style="border-color:#0f6e56;border-top-style:dashed"></i>3x / yr</span>
+<span><i class="sw" style="border-color:#1baf7a;border-top-style:dashed"></i>2x / yr</span>
+<span><i class="sw" style="border-color:#5dcaa5;border-top-style:dotted"></i>1.5x / yr</span>
+<span><i class="sw" style="border-color:#898781;border-top-style:dashed"></i>Spending pools (2026)</span>
+</div>
+<div class="box" style="height:440px"><canvas id="cPools" role="img" aria-label="Log-scale projection of combined lab revenue at 3x, 2x and 1.5x a year against spending pools. At 3x it reaches 25 percent of knowledge-work wages around 2030, at 2x around 2033, at 1.5x around 2037."></canvas></div>
+<p class="note">Pools: world GDP (IMF), labor income (ILO labor share × GDP), IT and software spend (Gartner), ad spend (WPP Media). Knowledge-work wages are a rough estimate (about 1B workers at $35k to $50k). Sources below.</p>
+</figure>
+<p>At 3x a year, lab revenue passes all global ad spend and all software spend in 2028. At 2x it gets there around 2030. To keep going past that, it has to take a real slice of wages. <strong>Getting to 25% of knowledge-work wages means displacing something like 250 million workers' worth of pay.</strong>&nbsp;</p>
+<p>I think the realistic long-run ceiling on growth is closer to 1.5x a year than 3x, and it bends down from there. Today's $124B is already 0.74% of all S&amp;P 500 expenses and about 4.6% of S&amp;P 500 profits. If companies can't cut something to pay for it, it comes straight out of margins.</p>
+
+<figure class="quote">
+<a href="https://open.spotify.com/episode/3BRKu7alPpqOjgFxOeofpU"><img src="all-in-e293.png" alt="All-In podcast episode 293: CoreWeave Crash, AI Trade Cracks, Anthropic IPO Red Flags, Bill Gates Doomer" width="1111" height="351" loading="lazy"></a>
+<div class="qtext">
+<blockquote><p>"The one metric I would really keep an eye on is payback period."</p></blockquote>
+<figcaption>David Sacks, <a href="https://open.spotify.com/episode/3BRKu7alPpqOjgFxOeofpU">All-In E293</a></figcaption>
+</div>
+</figure>
+
+<h2><span class="n">3.</span>Capex payback only occurs at token revenue growth rates that are unsustainable</h2>
+<p>The six biggest providers (Microsoft, Alphabet, Amazon, Meta, Oracle, CoreWeave) may spend about <strong>$843B</strong> on capex in 2026, up from $156B in 2023.</p>
+<figure>
+<figcaption><b>Capex by provider, $B</b> · reported through the last 12 months, 2026 = company guidance</figcaption>
+<div class="lg" id="lgCapex"></div>
+<div class="box" style="height:260px"><canvas id="cCapex" role="img" aria-label="Stacked bars of capex: 2023 about 156 billion, 2024 about 251, 2025 about 416, trailing twelve months about 585, 2026 guidance about 843 billion."></canvas></div>
+</figure>
+<p>About $635B of that 2026 number is above where capex would have been on its pre-AI trend. Call that the AI capex. Now treat each year's AI capex like a bond: it depreciates evenly over its useful life, it earns its share of AI revenue each year, and by the end of its life it has to have paid back its cost plus a return. Early years are deep in the red. The question is how fast revenue has to grow to pull every year's spend back above the line in time.</p>
+<figure>
+<div class="ctl">
+<label>Useful life<span class="seg" id="gN"><button data-v="5" class="on">5 yr</button><button data-v="7">7 yr</button><button data-v="10">10 yr</button></span></label>
+<label>Target return<span class="seg" id="gR"><button data-v="0.05">5%</button><button data-v="0.10" class="on">10%</button></span></label>
+<label>Share of AI revenue that repays capex<input type="range" id="sM" min="20" max="80" step="5" value="40"><output id="oM"></output></label>
+<label>AI capex growth after 2026<input type="range" id="sG" min="-30" max="50" step="5" value="0"><output id="oG"></output></label>
+</div>
+<div class="kpis" style="margin-top:0">
+<div class="kpi"><span>Required AI revenue growth</span><b id="kg">-</b></div>
+<div class="kpi"><span id="kyl">AI revenue needed</span><b id="kr">-</b></div>
+<div class="kpi"><span>vs. a 1.5x / yr ceiling</span><b id="kc">-</b></div>
+</div>
+<figcaption><b>Cumulative net return by year of spend</b> · % of that year's capex, after straight-line depreciation, at the required growth rate</figcaption>
+<div class="lg" id="lgV"></div>
+<div class="box" style="height:300px"><canvas id="cVint" role="img" aria-label="Lines showing cumulative net return for each year's capex. Each starts negative and climbs to the target return by the end of its useful life at the required revenue growth rate."></canvas></div>
+</figure>
+<table id="t6"></table>
+<p>On a 5-year life (hyperscalers depreciate servers over 5 to 6 years, and GPUs probably go obsolete faster than that), AI revenue has to grow about <strong>186% a year</strong> to earn 10% on this capex. Even a 5% return needs 170%. That's close to 3x a year, every year, through 2030. And the spend doesn't stop in 2026. Every year's new capex shares the same revenue and needs its own payback, so the 2026 money is the hardest to earn back. Stretch the life to 10 years and you still need about 60% a year.&nbsp;</p>
+<p><br></p>
+<p class="callout">The capex still only pays off if token spending grows faster than the economy can absorb it.</p>
+
+<h2>What I'd do with this</h2>
+<p><strong>If you're buying AI:</strong> prices are going to keep falling, probably faster than you think. Don't lock into multi-year volume commitments at today's rates.</p>
+<p><strong>If you're building on AI:</strong> the providers need you more than you need any one of them. Build so you can swap models.</p>
+<p><strong>If you're investing:</strong> ask which of these three arguments you think is wrong, and by how much. If you can't name one, the capex number should scare you.</p>
+<p>Play with the sliders. If you can find a set of assumptions you believe that makes the math close, I want to hear it.</p>
+
+<hr>
+<h2 style="margin-top:0;font-size:20px">How this was built</h2>
+<ul class="sources">
+<li><strong>Lab revenue</strong> is reported annualized run rate, not booked revenue. Anthropic: $65B in July (<a href="https://www.cnbc.com/2026/08/17/anthropic-says-annualized-revenue-climbed-to-65-billion-in-july.html">CNBC</a>), Q3 about $74B (SemiAnalysis via <a href="https://www.pymnts.com/news/artificial-intelligence/2026/anthropic-narrows-revenue-gap-with-openai-before-ipo/">PYMNTS</a>). OpenAI: about $50B end of September per the FT (<a href="https://cryptobriefing.com/openai-revenue-run-rate-nears-50-billion/">summary</a>); an earlier report said about $70B (<a href="https://finance.yahoo.com/markets/stocks/articles/openai-q3-2026-revenue-run-171727199.html">Yahoo Finance</a>). 2025 points are from press reports.</li>
+<li><strong>S&amp;P 500 totals</strong>: trailing-12-month income statements for all 500 companies from Yahoo Finance via yfinance, dual share classes counted once. Revenue $19.5T, revenue minus net income $16.8T, net income $2.7T.</li>
+<li><strong>Tokens</strong>: Google 3.2 quadrillion per month (<a href="https://www.shacknews.com/article/149205/google-3-2-quadrillion-monthly-ai-tokens">Shacknews</a>). OpenRouter about 25 trillion per week in May 2026 (<a href="https://letsdatascience.com/news/openrouter-raises-113-million-for-model-marketplace-a0e91331">Let's Data Science</a>). Price declines: <a href="https://epoch.ai/gradient-updates/how-persistent-is-the-inference-cost-burden">Epoch AI</a> and <a href="https://arxiv.org/html/2511.23455v1">Dou, Goldstein and Ji</a>, both about 5x to 10x a year at fixed capability.</li>
+<li><strong>Spending pools (2026)</strong>: ad spend $1.3T (<a href="https://www.ana.net/magazines/show/id/news-2026-06-17-wpp-global-ad-revenue-growth">WPP Media</a>); IT $6.31T and software $1.44T (Gartner May update via <a href="https://thejournal.com/articles/2026/05/20/gartner-worldwide-it-spending-estimated-at-6-31t-for-2026.aspx">The Journal</a>); world GDP $126.3T (IMF April WEO, via <a href="https://indiamacroindicators.co.in/resources/blogs/world-gdp-breakdown-2026-by-country-region-economic-group">secondary source</a>); labor share 52.4% (<a href="https://ilostat.ilo.org/the-declining-labour-income-share">ILO</a>); knowledge-work wages about $35T to $50T (<a href="https://gist.github.com/danielmiessler/2dc039762a202b083753b1400452614d">estimate</a>, low confidence; I used $40T).</li>
+<li><strong>Capex</strong>: 2023 to 2025 and trailing 12 months from company cash flow statements via yfinance (Microsoft and Oracle fiscal years roughly converted to calendar). 2026 guidance: Amazon $220B, Alphabet about $200B, Microsoft about $175B, Meta about $137B (<a href="https://mlq.ai/news/big-techs-2026-capex-range-reaches-720-billion-to-745-billion/">mlq.ai</a>). Oracle $80B and CoreWeave $30B for calendar 2026 are my estimates from their trailing numbers. The total lines up with the roughly $800B to $850B from <a href="https://insight.factset.com/hyperscalers-tap-external-financing-as-ai-capex-outruns-cash-flow">FactSet</a>.</li>
+<li><strong>The capex model</strong>: AI capex = total capex minus the 2023 level grown 10% a year. Each year's AI capex depreciates straight-line over its life, starting in the year it's spent, and gets AI revenue in proportion to its cost among everything still in service. Revenue is actual through 2026 ($4.5B, $18B, $87B) and grows at a constant rate from the $124B run rate after that. The target is cumulative profit after depreciation equal to the target return times the life (10% a year on a 5-year life = 50% of cost). Spending from 2024 and 2025 shares the revenue but isn't tested; it can't earn back on lab revenue alone under any growth rate. AI capex continues every year at the growth slider (flat by default) for as long as the model runs, so later spend competes for the same revenue. Spend from 2026 through 2030 is tested and drawn. The 2026 spend is always the hardest to pay back, because it carries the most cost through the years when revenue is smallest.</li>
+<li><br></li>
+</ul>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function(){
+const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const C={muted:'#898781',grid:dark?'#2c2c2a':'#e1e0d9',ink:dark?'#c3c2b7':'#52514e',strong:dark?'#f0efec':'#0b0b0b',surf:dark?'#1a1a19':'#fcfcfb',rule:dark?'#383835':'#c3c2b7'};
+const G=dark?{a:'#9FE1CB',b:'#5DCAA5',c:'#1D9E75'}:{a:'#0F6E56',b:'#1BAF7A',c:'#5DCAA5'};
+Chart.defaults.color=C.muted;Chart.defaults.font.size=12;Chart.defaults.font.family='ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+const tt={backgroundColor:dark?'#2c2c2a':'#fff',titleColor:C.strong,bodyColor:C.ink,borderColor:C.grid,borderWidth:1,padding:8};
+const fmt$=v=>v>=1000?'$'+(v>=10000?Math.round(v/1000):(v/1000).toFixed(1))+'T':'$'+Math.round(v)+'B';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ym=x=>{const y=Math.floor(x+1e-6),m=Math.round((x-y)*12);return MON[m%12]+' '+(y+Math.floor(m/12))};
+const narrow=()=>window.innerWidth<600;
+
+/* argument 1: heat table */
+(function(){
+const dem=[1.5,2,3,7,10],price=[1,2,3,5,10],need=2.3;
+const t=document.getElementById('heat');
+let h='<tr><th>Token demand ↓ &nbsp; Price decline →</th>'+price.map(p=>`<th>${p===1?'flat':p+'x / yr'}</th>`).join('')+'</tr>';
+dem.forEach(d=>{h+=`<tr><th style="text-align:left">${d}x / yr${d===7?' <span style="font-weight:400;color:var(--muted)">(Google, last yr)</span>':''}</th>`;price.forEach(p=>{const r=d/p;let bg,fg;if(r>=1.5){const a=Math.min(1,(Math.log(r)-Math.log(1.5))/Math.log(7));bg=dark?`rgba(29,158,117,${.25+.5*a})`:`rgba(29,158,117,${.15+.55*a})`;fg=dark?'#e1f5ee':(a>.5?'#fff':'#04342c')}else if(r>=1){bg=dark?'#2c2c2a':'#f1efe8';fg=C.ink}else{bg=dark?'rgba(226,75,74,.3)':'rgba(226,75,74,.18)';fg=dark?'#f7c1c1':'#791f1f'}const b=r>=need?`;outline:2px solid ${C.strong};outline-offset:-2px`:'';h+=`<td style="background:${bg};color:${fg}${b}">${r>=10?Math.round(r):r.toFixed(r<1?2:1)}x</td>`});h+='</tr>'});
+t.innerHTML=h})();
+
+/* argument 2: pools chart */
+(function(){
+const hist=[[5,14.3],[6,16.5],[7,19],[8,22.3],[9,25],[10,28],[11,29],[12,31.5],[13,36.5],[14,40],[15,52],[16,72],[17,77.5],[18,92.5],[19,109],[20,124]].map(([i,y])=>({x:2025+i/12,y}));
+const T0=2026+8/12,B0=124,XMAX=2038;
+const proj=g=>{const r=[];for(let t=0;t<=(XMAX-T0)*12+1;t++){const y=B0*Math.pow(g,t/12);r.push({x:T0+t/12,y:Math.round(y)});if(y>260000)break}return r};
+const growth=[{g:3,c:G.a,d:[7,4],l:'3x / yr'},{g:2,c:G.b,d:[5,4],l:'2x / yr'},{g:1.5,c:G.c,d:[2,3],l:'1.5x / yr'}];
+const pools=[{v:126300,t:'World GDP $126T',s:'GDP'},{v:66200,t:'All labor income $66T',s:'Labor'},{v:40000,t:'Knowledge-work wages ~$40T',s:'KW wages'},{v:10000,t:'25% of knowledge wages ~$10T',s:'25% KW',key:true},{v:6310,t:'Global IT spend $6.3T',s:'IT'},{v:1440,t:'Global software $1.44T',s:'Software'},{v:1300,t:'Global ad spend $1.3T',s:'Ads'},{v:1263,t:'1% of world GDP $1.26T',s:'1% GDP'}];
+const KEY=10000;const cross=growth.map(s=>({x:T0+Math.log(KEY/B0)/Math.log(s.g),y:KEY,s}));
+const plug={id:'pool',beforeDatasetsDraw(ch){const{ctx,chartArea:ca,scales:{y}}=ch;const nw=narrow();let last=-99;pools.map(p=>({...p,py:y.getPixelForValue(p.v)})).sort((a,b)=>a.py-b.py).forEach(p=>{ctx.save();ctx.strokeStyle=p.key?C.strong:C.muted;ctx.lineWidth=p.key?1.5:1;ctx.setLineDash(p.key?[]:[4,4]);ctx.beginPath();ctx.moveTo(ca.left,p.py);ctx.lineTo(ca.right,p.py);ctx.stroke();ctx.restore();let ly=Math.max(p.py,last+13);last=ly;ctx.save();ctx.fillStyle=p.key?C.strong:C.ink;ctx.font=(p.key?'600 ':'')+'11px '+Chart.defaults.font.family;ctx.textBaseline='middle';if(Math.abs(ly-p.py)>1){ctx.strokeStyle=C.muted;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(ca.right,p.py);ctx.lineTo(ca.right+5,ly);ctx.stroke()}ctx.fillText(nw?p.s:p.t,ca.right+8,ly);ctx.restore()})},afterDatasetsDraw(ch){const{ctx,chartArea:ca,scales:{x,y}}=ch;cross.forEach(c=>{const px=x.getPixelForValue(c.x),py=y.getPixelForValue(c.y);if(px>ca.right)return;ctx.save();ctx.fillStyle=c.s.c;ctx.strokeStyle=C.surf;ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=C.strong;ctx.font='600 11px '+Chart.defaults.font.family;ctx.textAlign='center';ctx.fillText(narrow()?String(Math.floor(c.x)):ym(c.x),px,py+18);ctx.restore()});growth.forEach(s=>{const d=ch.data.datasets.find(q=>q.label===s.l).data;const pt=d.filter(p=>p.y<=180000&&p.x<=XMAX-.1).pop();const px=x.getPixelForValue(pt.x),py=y.getPixelForValue(pt.y);ctx.save();ctx.fillStyle=s.c;ctx.font='600 11px '+Chart.defaults.font.family;ctx.textAlign='right';ctx.fillText(s.l,px-4,py-8);ctx.restore()})}};
+const ds=(label,data,c,dash,w)=>({label,data,borderColor:c,backgroundColor:c,borderWidth:w||2,borderDash:dash||[],pointRadius:0,pointHoverRadius:4,pointHoverBorderColor:C.surf,pointHoverBorderWidth:2,tension:0});
+const ch=new Chart(document.getElementById('cPools'),{type:'line',plugins:[plug],data:{datasets:[ds('Actual',hist,G.a,[],2.5),...growth.map(s=>ds(s.l,proj(s.g),s.c,s.d))]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{right:narrow()?62:200,top:6}},interaction:{mode:'nearest',axis:'x',intersect:false},plugins:{legend:{display:false},tooltip:{...tt,callbacks:{title:i=>ym(i[0].raw.x),label:i=>` ${i.dataset.label}: ${fmt$(i.raw.y)}`}}},scales:{x:{type:'linear',min:2025.4,max:XMAX,grid:{display:false},border:{color:C.rule},ticks:{stepSize:1,callback:v=>Number.isInteger(v)&&v%2===0?v:''}},y:{type:'logarithmic',min:10,max:200000,grid:{color:C.grid},border:{display:false},ticks:{callback:v=>[10,100,1000,10000,100000].includes(v)?fmt$(v):''}}}}});
+addEventListener('resize',()=>{ch.options.layout.padding.right=narrow()?62:200;ch.update('none')});
+})();
+
+/* argument 3a: capex bars */
+(function(){
+const cos=[['Microsoft',[32,55,83,115.9,175]],['Alphabet',[32.3,52.5,91.4,132.4,200]],['Amazon',[52.7,83,131.8,151,220]],['Meta',[27,37.3,69.7,89.3,137.5]],['Oracle',[8.7,14,30,75.7,80]],['CoreWeave',[2.9,8.7,10.3,20.6,30]]];
+const pal=dark?['#3987e5','#d95926','#199e70','#c98500','#d55181','#008300']:['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#008300'];
+document.getElementById('lgCapex').innerHTML=cos.map((c,i)=>`<span><i class="sq" style="background:${pal[i]}"></i>${c[0]}</span>`).join('');
+const L=['2023','2024','2025','TTM mid-26','2026e'];const tot=L.map((_,j)=>cos.reduce((s,c)=>s+c[1][j],0));
+const lbl={id:'tl',afterDatasetsDraw(ch){const{ctx}=ch;ch.getDatasetMeta(cos.length-1).data.forEach((b,j)=>{ctx.save();ctx.fillStyle=C.strong;ctx.font='600 12px '+Chart.defaults.font.family;ctx.textAlign='center';ctx.fillText('$'+Math.round(tot[j])+'B',b.x,b.y-6);ctx.restore()})}};
+new Chart(document.getElementById('cCapex'),{type:'bar',plugins:[lbl],data:{labels:L,datasets:cos.map((c,i)=>({label:c[0],data:c[1],backgroundColor:pal[i],borderColor:C.surf,borderWidth:{top:2},borderSkipped:false,maxBarThickness:52,borderRadius:i===cos.length-1?{topLeft:4,topRight:4}:0}))},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18}},plugins:{legend:{display:false},tooltip:{...tt,mode:'index',callbacks:{label:i=>` ${i.dataset.label}: $${Math.round(i.raw)}B`,footer:i=>'Total: $'+Math.round(tot[i[0].dataIndex])+'B'}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:C.grid},border:{display:false},ticks:{callback:v=>'$'+v+'B'}}}}});
+})();
+
+/* argument 3b: vintage model */
+(function(){
+const sunk=dark?['#5F5E5A','#888780']:['#B4B2A9','#888780'];
+const ramp=dark?[[181,212,244],[24,95,165]]:[[133,183,235],[4,44,83]];
+const LT=2030;
+const colOf=v=>{if(v<2026)return sunk[v-2024];const f=LT>2026?(v-2026)/(LT-2026):0;const c=ramp[0].map((a,i)=>Math.round(a+(ramp[1][i]-a)*f));return `rgb(${c})`};
+const HREV={2024:4.5,2025:18,2026:87},AIC={2024:79.3,2025:227.9,2026:635.4},NOW=2026+8/12;
+const S={N:5,r:.10};
+/* Capex keeps coming every year (at the growth slider) through the whole horizon, so later
+   spend competes for the same revenue. Spend from 2026 through LT is tested; spend after LT
+   shares revenue but is not drawn or tested. */
+function model(g,o){const{N,r,m,cg,L}=o;const H=L+N-1;const Cx=v=>v<=2026?AIC[v]:AIC[2026]*Math.pow(1+cg,v-2026);const all=[];for(let v=2024;v<=H;v++)all.push(v);const V=all.filter(v=>v<=L);const yrs=[];for(let t=2024;t<=H;t++)yrs.push(t);const rev=t=>t<=2026?HREV[t]:124*Math.pow(1+g,t+.5-NOW);const inS=(v,t)=>t>=v&&t<v+N;const res={V,yrs,C:Cx,rev,cum:{}};V.forEach(v=>{res.cum[v]=[];let c=0;yrs.forEach(t=>{if(!inS(v,t)){res.cum[v].push(null);return}const tot=all.reduce((s,u)=>s+(inS(u,t)?Cx(u):0),0);c+=Cx(v)/tot*m*rev(t)-Cx(v)/N;res.cum[v].push(c/Cx(v)*100)})});res.tgt=r*N*100;let worst=Infinity,wv=null;V.filter(v=>v>=2026).forEach(v=>{const x=res.cum[v][yrs.indexOf(v+N-1)]-res.tgt;if(x<worst){worst=x;wv=v}});res.margin=worst;res.bind=wv;return res}
+function solve(o){let lo=-.9,hi=40;if(model(hi,o).margin<0)return null;for(let i=0;i<80;i++){const g=(lo+hi)/2;if(model(g,o).margin<0)lo=g;else hi=g}return hi}
+const plug={id:'tg',afterDatasetsDraw(ch,_,op){const{ctx,chartArea:ca,scales:{y}}=ch;[[0,'break-even',false],[op.t,'target: '+Math.round(op.t)+'% of cost',true]].forEach(([v,l,k])=>{const py=y.getPixelForValue(v);ctx.save();ctx.strokeStyle=k?C.strong:C.muted;ctx.lineWidth=k?1.25:1;ctx.setLineDash(k?[5,4]:[]);ctx.beginPath();ctx.moveTo(ca.left,py);ctx.lineTo(ca.right,py);ctx.stroke();ctx.fillStyle=k?C.strong:C.ink;ctx.font=(k?'600 ':'')+'11px '+Chart.defaults.font.family;ctx.fillText(l,ca.left+4,py-5);ctx.restore()})}};
+const ch=new Chart(document.getElementById('cVint'),{type:'line',plugins:[plug],data:{labels:[],datasets:[]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tg:{t:50},tooltip:{...tt,filter:i=>i.raw!=null,callbacks:{label:i=>` ${i.dataset.label}: ${Math.round(i.raw)}%`}}},scales:{x:{grid:{display:false}},y:{grid:{color:C.grid},border:{display:false},ticks:{stepSize:25,callback:v=>v+'%'}}}}});
+const $=id=>document.getElementById(id);
+const o=()=>({N:S.N,r:S.r,m:$('sM').value/100,cg:$('sG').value/100,L:LT});
+function upd(){$('oM').value=$('sM').value+'%';$('oG').value=($('sG').value>0?'+':'')+$('sG').value+'%';const op=o();const g=solve(op);
+if(g==null){$('kg').textContent='not reachable';$('kr').textContent='-';$('kc').textContent='-';return}
+const R=model(g,op);const endY=R.bind+op.N-1;$('kg').textContent=Math.round(g*100)+'% / yr';$('kyl').textContent='AI revenue needed in '+endY;$('kr').textContent=fmt$(R.rev(endY));
+const x=(1+g)/1.5;$('kc').textContent=x>=1?x.toFixed(1)+'x faster':'within it';$('kc').style.color=x>=1?'var(--neg)':'var(--accent)';
+$('lgV').innerHTML=R.V.map(v=>`<span><i class="sq" style="background:${colOf(v)}"></i>${v} capex ${fmt$(R.C(v))}${v<2026?' (not tested)':''}${v===R.bind?' <b style="font-weight:600;color:var(--ink)">(hardest to pay off)</b>':''}</span>`).join('');
+const upTo=d=>{const i=d.findIndex(z=>z!=null&&z>=R.tgt-.01);return i<0?d:d.map((z,j)=>j>i?null:z)};
+const paidAt=d=>{const i=d.findIndex(z=>z!=null&&z>=R.tgt-.01);return d.map((_,j)=>j===i?5:0)};
+ch.data.labels=R.yrs;ch.data.datasets=R.V.map(v=>({label:v+' capex',data:v<2026?R.cum[v]:upTo(R.cum[v]),pointRadius:v<2026?0:paidAt(R.cum[v]),pointBorderColor:C.surf,pointBorderWidth:2,borderColor:colOf(v),backgroundColor:colOf(v),borderWidth:v<2026?1.5:v===R.bind?3.5:2,borderDash:v<2026?[3,3]:[],pointHoverRadius:4,tension:0}));
+const last=Math.max(...ch.data.datasets.map(d=>d.data.reduce((m,z,j)=>z!=null?j:m,0)));ch.data.labels=R.yrs.slice(0,last+2);
+const all=R.V.filter(v=>v>=2026).flatMap(v=>R.cum[v]).filter(z=>z!=null);ch.options.scales.y.min=Math.max(-100,Math.floor(Math.min(...all,0)/25)*25);ch.options.scales.y.max=Math.ceil(Math.max(R.tgt*2,R.tgt+50)/25)*25;ch.options.plugins.tg.t=R.tgt;ch.update();
+let h='<tr><th>Required revenue growth</th><th>5-yr life</th><th>7-yr life</th><th>10-yr life</th></tr>';[.05,.10].forEach(r=>{h+=`<tr><td>${r*100}% return per year</td>`;[5,7,10].forEach(N=>{const z=solve({...op,N,r});h+=`<td${z!=null&&z>.5?' style="color:var(--neg);font-weight:600"':''}>${z==null?'n/a':Math.round(z*100)+'%'}</td>`});h+='</tr>'});$('t6').innerHTML=h}
+function seg(el,key){el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('button').forEach(z=>z.classList.remove('on'));b.classList.add('on');S[key]=Number(b.dataset.v);upd()}))}
+seg($('gN'),'N');seg($('gR'),'r');['sM','sG'].forEach(id=>$(id).addEventListener('input',upd));upd();
+})();
+})();
+</script>
+<script src="/edit.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
