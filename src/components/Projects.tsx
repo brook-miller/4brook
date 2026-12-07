@@ -7,6 +7,11 @@ const projects = [
     description: "Token demand can grow fast. Token revenue can't grow fast enough to pay for the AI capex being built right now.",
   },
   {
+    title: 'Nvidia Is Financing Its Own Demand',
+    url: '/nvidia-financing/',
+    description: 'About $306B of equity stakes, payment terms, capacity backstops and lease guarantees backing its customers, built from its SEC filings.',
+  },
+  {
     title: 'Odds',
     url: '/odds/',
     description: 'Your cumulative chance of living to any age, and which habits move it most.',
