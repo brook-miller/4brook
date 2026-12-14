@@ -1,6 +1,6 @@
 // Every post on the site, in one place. The homepage shows the newest 4; /posts/ pages
 // through all of them. Add new posts here (any order; they are sorted by date).
-export type Post = { title: string; url: string; date: string; description: string }
+export type Post = { title: string; url: string; date: string; updated?: string; description: string }
 
 const all: Post[] = [
   {
@@ -13,6 +13,7 @@ const all: Post[] = [
     title: 'Nvidia Is Financing Its Own Demand',
     url: '/nvidia-financing/',
     date: '2026-12-07',
+    updated: '2026-12-14',
     description: 'About $302B of equity stakes, payment terms, capacity backstops and lease guarantees backing its customers, built from its SEC filings.',
   },
   {

@@ -98,8 +98,36 @@ function localEdit(): Plugin {
   }
 }
 
+// Build-only: writes dist/sitemap.xml from the post list in src/components/posts.tsx, so a
+// new post is in the sitemap as soon as it's added there. Read as text (the config can't
+// import TSX); each post needs a url: '...' line followed by a date: 'YYYY-MM-DD' line, and
+// may have an updated: 'YYYY-MM-DD' line right after it, used as the page's lastmod.
+function sitemap(): Plugin {
+  const SITE = 'https://4brook.com'
+  return {
+    name: 'sitemap',
+    apply: 'build',
+    generateBundle() {
+      const src = fs.readFileSync(fileURLToPath(new URL('./src/components/posts.tsx', import.meta.url)), 'utf8')
+      const posts = [...src.matchAll(/url:\s*'([^']+)',\s*date:\s*'(\d{4}-\d{2}-\d{2})',(?:\s*updated:\s*'(\d{4}-\d{2}-\d{2})',)?/g)]
+        .map((m) => ({ url: m[1], date: m[3] ?? m[2] }))
+      if (!posts.length) throw new Error('sitemap: no posts found in src/components/posts.tsx')
+      const newest = posts.map((p) => p.date).sort().at(-1)
+      const pages = [{ url: '/', date: newest }, { url: '/posts/', date: newest }, ...posts]
+      const xml = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ...pages.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.date}</lastmod></url>`),
+        '</urlset>',
+        '',
+      ].join('\n')
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), localEdit()],
+  plugins: [react(), tailwindcss(), localEdit(), sitemap()],
   base: '/',
   build: {
     // Vite 8 bundles with Rolldown; `rolldownOptions` is the current option
