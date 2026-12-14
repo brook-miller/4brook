@@ -109,6 +109,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         odds: fileURLToPath(new URL('./odds/index.html', import.meta.url)),
+        posts: fileURLToPath(new URL('./posts/index.html', import.meta.url)),
         // The /odds1/../odds4/ design variants are dev-only now (v2 won and is served
         // at /odds/), so they are no longer part of the production build.
       },

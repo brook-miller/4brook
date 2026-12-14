@@ -111,6 +111,15 @@
       live.forEach((el, i) => {
         el.removeAttribute('contenteditable')
         el.removeAttribute('data-le')
+        // A block whose text was deleted entirely (browsers leave <p><br></p>) is removed,
+        // along with the line break before it, instead of saving an empty line.
+        if (!el.textContent.trim() && !el.querySelector('img, svg, canvas')) {
+          const prev = orig[i].previousSibling
+          if (prev && prev.nodeType === Node.TEXT_NODE && !prev.textContent.trim()) prev.remove()
+          orig[i].remove()
+          el.remove()
+          return
+        }
         orig[i].innerHTML = el.innerHTML
       })
       const html = '<!doctype html>\n' + doc.documentElement.outerHTML + '\n'
