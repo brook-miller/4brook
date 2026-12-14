@@ -13,7 +13,7 @@ const all: Post[] = [
     title: 'Nvidia Is Financing Its Own Demand',
     url: '/nvidia-financing/',
     date: '2026-12-07',
-    description: 'About $306B of equity stakes, payment terms, capacity backstops and lease guarantees backing its customers, built from its SEC filings.',
+    description: 'About $302B of equity stakes, payment terms, capacity backstops and lease guarantees backing its customers, built from its SEC filings.',
   },
   {
     title: 'The Token Math',
