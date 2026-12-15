@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-4KCTT4PYYB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-4KCTT4PYYB');
+    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="How I build software with Claude Code: vault folders linked into code repos, todos as files, CLAUDE.md as the place every correction goes, skills, parallel sessions, and verification as the real job. By Brook Miller.">
+<title>How I Code With Claude Code and a Lot of Agents</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--bg:#fcfcfb;--card:#f3f2ee;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--rule:#c3c2b7;--accent:#0f6e56;--accent-bg:#e1f5ee;--neg:#a32d2d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a19;--card:#242422;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--rule:#383835;--accent:#5dcaa5;--accent-bg:#04342c;--neg:#f09595}}
+:root[data-theme="dark"]{--bg:#1a1a19;--card:#242422;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--rule:#383835;--accent:#5dcaa5;--accent-bg:#04342c;--neg:#f09595}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-feature-settings:"tnum" 1}
+main{max-width:780px;margin:0 auto;padding:48px 16px 80px}
+a{color:var(--accent)}
+.kicker{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font-size:40px;line-height:1.15;margin:0 0 16px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.25;margin:56px 0 12px;font-weight:650}
+.dek{font-size:20px;color:var(--ink2);margin:0 0 24px}
+.by{font-size:14px;color:var(--muted);margin:0 0 32px}
+p{margin:0 0 16px}
+strong{font-weight:600}
+figure{margin:28px 0 32px}
+figcaption{font-size:14px;color:var(--ink2);margin:0 0 8px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 16px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--grid);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:24px 0;font-size:19px}
+.sources{font-size:14px;color:var(--ink2)}
+.sources li{margin-bottom:4px}
+hr{border:0;border-top:1px solid var(--grid);margin:48px 0}
+code{font-size:15px;background:var(--card);padding:1px 5px;border-radius:4px}
+@media (max-width:560px){h1{font-size:31px}h2{font-size:22px}.dek{font-size:18px}}
+</style>
+</head>
+<body>
+<style>
+figure img{display:block;width:100%;height:auto;border-radius:10px;background:var(--card)}
+figure figcaption{margin:8px 0 0}
+pre{background:var(--card);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:14px}
+pre code{background:none;padding:0;font-size:14px}
+</style>
+
+
+<main>
+<p class="kicker">How I Work · December 2026</p>
+<h1>How I code with Claude Code and a lot of agents</h1>
+<p class="dek">Claude writes almost all of my code now. My job is deciding what gets built, writing down how we build it, and making sure it actually works. Here's the setup that makes that possible.</p>
+<p class="by">Brook Miller · <a href="/">4brook.com</a></p>
+
+<p>This is the second half of a pair. The <a href="/how-i-work/">first post</a> covers the Obsidian vault I run everything from. This one is about the code.</p>
+
+<h2>My project folder and the repo's docs are the same folder</h2>
+<p>Each client project has a folder in my vault. Inside it, <code>Docs</code> isn't a real folder. It's a Windows junction that points at the <code>docs/</code> folder of that project's code repo.</p>
+<pre><code>mklink /J "C:\vault\2. Client A\Docs" "C:\repos\project-a\docs"</code></pre>
+<figure>
+<img src="/how-i-code-with-agents/junction.png" alt="Diagram: a Docs folder in the Obsidian vault is a junction to the docs folder of a code repo, which holds todos, an index, completed and binned folders." width="1600" height="900">
+<figcaption>One folder, two doors. I read and write it in Obsidian; Claude reads and writes it in the repo. (Mock-up with placeholder names.)</figcaption>
+</figure>
+<p>So a todo I jot down in Obsidian on a Sunday is a file in the repo on Monday, versioned with the code. When Claude is working in the repo, the plan is right there in <code>docs/todos/</code>. When I'm in the vault reviewing a meeting, the todos are one click away. <strong>Nobody copies anything between a task tracker and the code.</strong></p>
+<p>(On a Mac or Linux box a symlink does the same job.)</p>
+
+<h2>A todo is a file, and the index is the map</h2>
+<p>Every piece of planned work gets a dated markdown file: <code>2026-12-01_export-to-csv.md</code>. It holds the why, the plan, and whatever we learned while building it. One file, <code>docs/todos/index.md</code>, lists every active todo in a table: what it is, its status, and what it's waiting on.</p>
+<figure>
+<img src="/how-i-code-with-agents/todo-index.png" alt="Mock of a todo index table with columns Todo, Status, Gated by and Summary." width="1600" height="900" loading="lazy">
+<figcaption>The index is the first thing Claude reads before picking up work. (Mock-up with made-up todos.)</figcaption>
+</figure>
+<p>A few rules carry most of the weight:</p>
+<ul>
+<li><strong>A todo is finished when the code is done and verified</strong>, not when it compiles. Then it moves to <code>completed/</code> and its row leaves the index.</li>
+<li><strong>Completed todos are history.</strong> They're never rewritten when the code moves later. If something matters going forward, it goes in a reference doc instead.</li>
+<li><strong>Things we decided not to build go in <code>binned/</code></strong>, with a short note on why and what would bring them back. An idea that quietly drops off the list looks the same as one that shipped.</li>
+</ul>
+<p>Which brings me to CLAUDE.md.</p>
+
+<h2>CLAUDE.md is where every correction goes</h2>
+<p>Every repo has a <code>CLAUDE.md</code> at the root, and Claude Code reads it at the start of every session. Mine are mostly scar tissue. Every time Claude does something I have to undo, the fix goes in that file instead of in the chat, so it doesn't happen again next week.</p>
+<p>Some real examples, lightly genericized:</p>
+<ul>
+<li>"I run the local API myself. Don't launch it. Tell me when it needs a refresh."</li>
+<li>"A running server locks the build output, so build into a scratch folder to check for errors. Copy errors there are not code errors."</li>
+<li>"Verify against the running app, then report status from what you saw."</li>
+<li>"Read the architecture summary before touching the code." The top of the file is a table of contents that points to focused docs, so Claude loads only what the task needs.</li>
+</ul>
+<p>The vault has its own CLAUDE.md too, and it points Claude at the repo's CLAUDE.md before it writes a todo. Boris Cherny, who built Claude Code, <a href="https://x.com/bcherny/status/2007179861115511237">keeps one shared CLAUDE.md for his whole team</a> and adds to it whenever Claude gets something wrong. Same idea.</p>
+<p>The test for every line comes from the <a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a>: would removing it cause mistakes? If not, cut it.</p>
+
+<h2>Skills for the things I do across projects</h2>
+<p>A <a href="https://code.claude.com/docs/en/skills">skill</a> is a folder with instructions and scripts that Claude loads only when the task calls for it. CLAUDE.md is for one project's rules. Skills are for jobs I do everywhere:</p>
+<ul>
+<li><code>transcribing-audio</code>: meetings, podcasts and YouTube to diarized transcripts with summaries</li>
+<li><code>nano-banana-pro</code>: generate or edit images</li>
+<li><code>web-browse-snapshot</code>: load a page in a real browser and save a screenshot</li>
+<li><code>data-cleaner</code>, <code>annotate-csv</code>, <code>converting-to-markdown</code> for the data side of my work</li>
+</ul>
+<p>Most of them started as "do that thing you did last week." Once I've explained something twice, I have Claude write it up as a skill, the same way the vault gets SOPs.</p>
+
+<h2>Several sessions at once, each in its own lane</h2>
+<p>Boris <a href="https://x.com/bcherny/status/2007179861115511237">runs five Claudes in parallel</a>. I'm usually somewhere around there. The trick is keeping them out of each other's way:</p>
+<ul>
+<li><strong>Separate work gets a separate session</strong>, and a session that writes code gets its own <a href="https://x.com/bcherny/status/2025007393290272904">git worktree</a>, so two agents never edit the same files.</li>
+<li><strong>Reading goes to subagents.</strong> "Find everywhere we call this API" or "summarize these twelve files" runs in a helper, and only the answer comes back. The main session's context stays clean for the actual decisions.</li>
+<li><strong>Big fan-outs get a workflow.</strong> Claude Code can now <a href="https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code">write its own orchestration script</a> that runs dozens of subagents, say one reviewer per area of a change plus one verifier per reviewer. I use it for reviews and sweeps, not everyday work. It burns tokens fast.</li>
+</ul>
+<p>The <a href="/how-i-work/">master planning thread</a> from the first post sits on top of all this. It starts the sessions, and when one reports back, it checks the result before telling me it's done.</p>
+
+<h2>Verification is the job now</h2>
+<p>Boris's top tip is to give Claude a way to check its own work, which he says improves the result 2 to 3x. I agree, and I'd go further. <strong>If Claude can't show me it works, it isn't done.</strong></p>
+<figure>
+<img src="/how-i-code-with-agents/verify.png" alt="Mock of a Claude Code report: what was verified live in the browser and on disk, and what was not checked." width="1600" height="900" loading="lazy">
+<figcaption>What I want at the end of every change: what was checked, how, and what wasn't. (Mock-up.)</figcaption>
+</figure>
+<p>In practice:</p>
+<ul>
+<li><strong>Check against the running app.</strong> Claude loads the page in the browser pane inside Claude Code and looks at it. Loading the page also hits the real backend, so Claude can then check the files or rows the feature was supposed to write.</li>
+<li><strong>Report from what was observed.</strong> "Verified live, the setting saved and the file was written" is a status. "Implemented" isn't. And say plainly what wasn't checked.</li>
+<li><strong>Review with fresh eyes.</strong> For anything bigger, a separate review pass reads the diff without the author's reasoning attached. It's not anchored on why the code is the way it is.</li>
+<li><strong>Ask before anything public.</strong> This site auto-deploys when I push, so Claude asks first. (These drafts sat uncommitted until I read them.)</li>
+</ul>
+<p>Mitchell Hashimoto described the same line in <a href="https://www.youtube.com/watch?v=qHrXR1KYVjg">a recent interview</a>: well-specified, checkable work goes to agents, and foundational code gets a close human read. That matches what I see. The agent is great at the first kind and still makes design mistakes in the second.</p>
+
+<h2>What the reading taught me</h2>
+<p>I've saved a lot of articles on agent harnesses (47 of them so far). Four ideas changed how I actually work:</p>
+<p><strong>Check what can be checked, with code.</strong> One of my repos has this as a design principle: if a claim has a ground truth, like a number that either appears in a tool result or doesn't, check it with deterministic code. Don't ask a second model to vouch. A second LLM isn't hallucination-free either, so it can't be the thing you trust. Hamel Husain makes the product version of this point: <a href="https://hamelhusain.substack.com/p/its-hard-to-eval-is-a-product-smell">if it's hard to eval, it's a product smell</a>, so design the output so it's easy to verify. Where there's no ground truth, model judgment is fine. That's most of what makes these tools useful.</p>
+<p><strong>Don't over-build the harness.</strong> Lance Martin at Anthropic <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">measured some common harness habits</a> on current Claude models. Verification rituals added 23% to cost with no gain. A reviewer on every tool call added 89%. Forcing work through a specialist subagent added 55%. So I verify at the end, against the real thing, not at every step. And as <a href="https://circuitly.com/blog/the-model-eats-the-harness">The Model Eats the Harness</a> argues, scaffolding built for last year's model tends to get in the way of this year's.</p>
+<p><strong>Keep each context clean.</strong> Drew Breunig's <a href="https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html">How to Fix Your Context</a> is the best short read on why. Long contexts get poisoned, distracted and confused. Subagents and separate sessions are context quarantine.</p>
+<p><strong>Plain files win.</strong> Todos, CLAUDE.md, skills, memory: it's all markdown in folders. <a href="https://nicolasbustamante.com/blog/agent-memory-engineering">Claude Code, Codex and Hermes all landed there</a> too. I can read it, Claude can read it, git tracks it.</p>
+
+<h2>Where to start</h2>
+<ol>
+<li><strong>Put a CLAUDE.md in your repo</strong> and add one line every time you have to correct Claude.</li>
+<li><strong>Move your plan into <code>docs/todos/</code></strong> with an index. If you keep notes in Obsidian, link the folder in.</li>
+<li><strong>Make "show me it works" the definition of done.</strong> Give Claude a browser, a test command, or a file to check.</li>
+<li><strong>Run a second session</strong> once the first one is spending more time waiting on you than working. Give it its own worktree.</li>
+<li><strong>Turn the second repeat into a skill.</strong></li>
+</ol>
+<p>If you've found a better way to keep a pile of agents honest, I'd like to hear it.</p>
+
+<hr>
+<p class="kicker">Sources</p>
+<ul class="sources">
+<li>Boris Cherny, <a href="https://x.com/bcherny/status/2007179861115511237">How I use Claude Code</a> and <a href="https://x.com/bcherny/status/2025007393290272904">worktree support</a></li>
+<li>Claude Code docs, <a href="https://code.claude.com/docs/en/best-practices">Best Practices</a> and <a href="https://code.claude.com/docs/en/skills">Extend Claude with skills</a></li>
+<li>Anthropic, <a href="https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code">A harness for every task: dynamic workflows in Claude Code</a></li>
+<li>Lance Martin, <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Unhobbling agent harnesses</a></li>
+<li>Circuitly, <a href="https://circuitly.com/blog/the-model-eats-the-harness">The Model Eats the Harness</a></li>
+<li>Drew Breunig, <a href="https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html">How to Fix Your Context</a></li>
+<li>Hamel Husain, <a href="https://hamelhusain.substack.com/p/its-hard-to-eval-is-a-product-smell">"It's Hard to Eval" Is a Product Smell</a></li>
+<li>Nicolas Bustamante, <a href="https://nicolasbustamante.com/blog/agent-memory-engineering">Agent Memory Engineering</a></li>
+<li>Ryan Peterman, <a href="https://www.youtube.com/watch?v=qHrXR1KYVjg">How To Be A Great Engineer In The AI Era with Mitchell Hashimoto</a></li>
+</ul>
+</main>
+<script src="/edit.js"></script>
+
+
+
+
+</body></html>

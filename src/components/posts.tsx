@@ -4,6 +4,18 @@ export type Post = { title: string; url: string; date: string; updated?: string;
 
 const all: Post[] = [
   {
+    title: 'How I Code With Claude Code and a Lot of Agents',
+    url: '/how-i-code-with-agents/',
+    date: '2026-12-15',
+    description: 'Vault folders linked into code repos, todos as files, CLAUDE.md as the place every correction goes, skills, parallel sessions, and verification as the real job.',
+  },
+  {
+    title: 'I Run My Work Out of an Obsidian Vault With Claude Code',
+    url: '/how-i-work/',
+    date: '2026-12-15',
+    description: 'One folder of markdown files that Claude Code reads and writes: a research wiki, project folders, SOPs, transcripts, memory, and one thread that hands work to the others.',
+  },
+  {
     title: 'I Put My To-Do List on a TV Above My Desk',
     url: '/flipboard/',
     date: '2026-12-14',
